@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Devis SBBM - {{ref_devis}}</title>
+
+  <!-- CSS injecté depuis assets/css/style.css -->
+  <style>
+    {{INLINE_CSS}}
+  </style>
+
+  <style>
+    /* En PDF: pas d'actions */
+    @media print {
+      .actions-top { display:none !important; }
+      .user-bar { display:none !important; }
+      .app-body { padding-top:0 !important; }
+    }
+  </style>
+</head>
+
+<body class="app-body">
+  <div class="app-shell">
+    <div class="page devis-page">
+
+      <!-- ENTÊTE SOCIÉTÉ -->
+      <header class="header-pro">
+        <div class="logo-box">
+          <img src="logo_sbbm.jpg" alt="Logo SBBM" width="80" height="80">
+        </div>
+        <div class="header-right">
+          <div class="societe-nom">SOCIÉTÉ DE BÂTIMENTS ET BÉTON MOULÉ “SBBM”</div>
+          <div class="societe-addr">
+            Lot 410 Sidi Ghanem Q.I Marrakech<br>
+            Tél : +212 5 24 33 54 48 &nbsp;&nbsp;•&nbsp;&nbsp; Email : sbbmdga@gmail.com
+          </div>
+          <div class="societe-extra">
+            RC : 7683 &nbsp;&nbsp;•&nbsp;&nbsp; IF : 06501586 &nbsp;&nbsp;•&nbsp;&nbsp; ICE : 001541978000061
+          </div>
+        </div>
+      </header>
+
+      <!-- BANDEAU TITRE -->
+      <section class="devis-banner">
+        <div class="devis-title-main">
+          DEVIS N° {{ref_devis}}
+        </div>
+        <div class="devis-sub">
+          Pour : <span class="strong">{{client}}</span>
+          &nbsp;•&nbsp; Chantier : <span class="strong">{{chantier}}</span>
+        </div>
+        <div class="devis-meta">
+          Date : {{date_devis}} &nbsp;•&nbsp; Validité : {{validite}}
+        </div>
+      </section>
+
+      <!-- INFOS CLIENT / DEVIS -->
+      <section class="info-grid">
+        <div class="card card-info">
+          <div class="card-title">INFORMATIONS CLIENT</div>
+          <div class="info-table">
+            <div class="row">
+              <div class="lbl">Code client</div><div class="val">{{code_client}}</div>
+            </div>
+            <div class="row">
+              <div class="lbl">Client</div><div class="val">{{client}}</div>
+            </div>
+            <div class="row">
+              <div class="lbl">Adresse chantier</div><div class="val">{{chantier}}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-info">
+          <div class="card-title">PARAMÈTRES DU DEVIS</div>
+          <div class="info-table">
+            <div class="row">
+              <div class="lbl">Réf devis</div><div class="val">{{ref_devis}}</div>
+            </div>
+            <div class="row">
+              <div class="lbl">Distance (km)</div><div class="val">{{distance_km}}</div>
+            </div>
+            <div class="row">
+              <div class="lbl">Mode transport</div><div class="val">{{mode_transport_label}}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RÉCAP TECHNIQUE (transport appliqué) -->
+      <section class="card card-resume">
+        <div class="card-title">RÉCAPITULATIF</div>
+        <div class="info-table">
+          <div class="row">
+            <div class="lbl">Transport total appliqué</div>
+            <div class="val strong">{{transport_total_effectif}} DH</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABLEAU PRODUITS -->
+      <section class="table-wrap">
+        <div class="section-title">DÉTAIL DES FOURNITURES</div>
+
+        <table class="devis-table">
+          <thead>
+            <tr>
+              <th class="col-type">Désignation</th>
+              <th>Longueur / Surface</th>
+              <th>Étriers</th>
+              <th>Quantité</th>
+              <th>Prix unitaire HT</th>
+              <th>Total ligne HT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!--LINES-->
+          </tbody>
+        </table>
+
+        <!-- BLOC TOTAUX -->
+        <div class="totaux-card">
+          <div class="tot-row">
+            <div class="label">TOTAL H.T.</div>
+            <div class="value">{{total_ht}} DH</div>
+          </div>
+          <div class="tot-row">
+            <div class="label">T.V.A 20%</div>
+            <div class="value">{{tva}} DH</div>
+          </div>
+          <div class="tot-row tot-row-important">
+            <div class="label">TOTAL T.T.C</div>
+            <div class="value">{{total_ttc}} DH</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONDITIONS & SIGNATURE -->
+      <section class="conditions-signature">
+        <div class="conditions">
+          <div class="cond-title">CONDITIONS DU DEVIS</div>
+          <ol>
+            <li>Devis établi sur la base des plans de béton armé ou informations techniques fournis par le client.</li>
+            <li>Toute modification ultérieure pourra donner lieu à un devis complémentaire.</li>
+            <li>Les prix indiqués sont exprimés en Dirhams H.T., TVA en sus.</li>
+            <li>Validité de l’offre : {{validite}} à compter de la date du devis.</li>
+            <li>Le transport est calculé selon la distance usine - chantier et les charges maximales autorisées.</li>
+          </ol>
+        </div>
+
+        <div class="signature-box">
+          <div class="sig-title">Pour la Société de Bâtiments et Béton Moulé “SBBM”</div>
+          <div class="sig-zone">
+            <div class="sig-label">Visa et cachet de la société</div>
+            <div class="sig-space"></div>
+          </div>
+          <div class="sig-commercial">
+            Commercial : ____________________
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+name: devis_mobile_offline
+description: Devis SBBM offline (Flutter)
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  provider: ^6.1.2
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.0
+
+  file_picker: ^8.3.7
+  csv: ^6.0.0
+
+  printing: ^5.14.2
+  flutter_html: ^3.0.0-beta.2
+  open_filex: ^4.5.0
+  pdf: ^3.11.0
+  share_plus: ^10.1.4
+
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo_sbbm.jpg
+    - assets/templates/devis.html
+    - assets/css/style.css
+    - assets/fonts/NotoSans-Regular.ttf
+    - assets/fonts/NotoSans-Bold.ttf
